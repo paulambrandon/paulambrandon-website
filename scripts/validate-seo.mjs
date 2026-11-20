@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import astroConfig from '../astro.config.mjs';
+import { getRouteSeo } from '../src/data/seo.ts';
 
 const DIST_DIR = fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE_ORIGIN = new URL(astroConfig.site).origin;
@@ -325,11 +326,12 @@ if (existsSync(DIST_DIR)) {
     }
     linkGraph.set(route, linkedRoutes);
 
-    if (is404) {
+    if (is404 || getRouteSeo(route)?.noindex) {
       assert(
         html.includes('name="robots" content="noindex, follow"'),
-        '404: falta noindex, follow.'
+        `${route}: falta noindex, follow.`
       );
+      assert(!sitemapUrls.includes(canonical), `${route}: página noindex incluida en el sitemap.`);
     }
   }
 

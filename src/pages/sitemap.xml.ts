@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { getRouteSeo } from '../data/seo';
 
 /**
  * Sitemap automático.
@@ -37,6 +38,7 @@ export const GET: APIRoute = ({ site }) => {
     .filter((route) => !route.includes('['))
     .filter((route) => !EXCLUDED.has(route))
     .map(toCanonicalPath)
+    .filter((route) => !getRouteSeo(route)?.noindex)
     .sort();
 
   const urls = routes

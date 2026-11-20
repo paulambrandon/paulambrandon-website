@@ -4,6 +4,7 @@ export interface RouteSeo {
   readonly breadcrumbs?: readonly NavLink[];
   readonly ogImage?: string;
   readonly ogImageAlt?: string;
+  readonly noindex?: boolean;
 }
 
 const home: NavLink = { label: 'Inicio', href: '/' };
@@ -70,12 +71,15 @@ export const routeSeo = {
   },
   '/aviso-legal': {
     breadcrumbs: [home, { label: 'Aviso legal', href: '/aviso-legal' }],
+    noindex: true,
   },
   '/privacidad': {
     breadcrumbs: [home, { label: 'Privacidad', href: '/privacidad' }],
+    noindex: true,
   },
   '/cookies': {
     breadcrumbs: [home, { label: 'Cookies', href: '/cookies' }],
+    noindex: true,
   },
 } as const satisfies Record<string, RouteSeo>;
 

@@ -627,6 +627,10 @@ contenido informativo sensible.
 - noindex en staging, previews, páginas internas sin valor y resultados
   de búsqueda internos si existieran.
 
+- Aviso legal (`/aviso-legal`), privacidad (`/privacidad`) y cookies
+  (`/cookies`) llevan `noindex, follow` y quedan fuera del sitemap. Se mantienen
+  enlazadas desde el pie de página y accesibles para el rastreo.
+
 - 404 real para URLs inexistentes; no soft-404.
 
 - Evitar parámetros/duplicados innecesarios.

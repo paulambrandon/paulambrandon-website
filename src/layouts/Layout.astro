@@ -61,7 +61,7 @@ const breadcrumbSchema = breadcrumbs.length > 0
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {(noindex || currentRouteSeo?.noindex) && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content="website" />
